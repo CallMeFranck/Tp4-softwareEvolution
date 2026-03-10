@@ -45,3 +45,15 @@ The program is not runtime reproducible because it seeds the random number gener
 
 2.5)Full Reproducibility
 To make the program both build‑time and run‑time reproducible, we must remove all compilation‑time metadata and use a fixed random seed and a fixed iteration count. This ensures that the binary is identical across compilations and that every execution produces the same numerical result, achieving complete reproducibility
+
+3.3.1 Questions
+1) The Monte Carlo program must accept two parameters: the number of iterations and the random seed. Both are needed for full build‑time and run‑time reproducibility
+2) Listing 7 produces a much larger image because it includes the full build environment (GCC, tools).
+Listing 8 is smaller thanks to multi‑stage builds that keep only the final binary.
+3) The image from Listing 8 is still far larger than the standalone binary because it contains a minimal Linux system and runtime libraries. A binary alone is tiny; a container includes an OS layer.
+4) It copies only the compiled binary from the build stage.
+This is a good idea: it reduces image size and removes unnecessary build tools.
+7)It transfers the entire container image (all layers + metadata).
+This ensures others can run the exact same environment, but it does not guarantee they can rebuild the same image from the Containerfile.
+
+
